@@ -1,24 +1,27 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Github, Linkedin, Send, MapPin, ArrowUpRight, Radio } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 
 const CONTACTS = [
   {
     icon: Mail,
-    label: 'Email',
+    code: 'CH-01',
+    label: 'Encrypted Mail',
     value: 'rusirasandulhw@gmail.com',
     href: 'mailto:rusirasandulhw@gmail.com',
   },
   {
     icon: Github,
-    label: 'GitHub',
+    code: 'CH-02',
+    label: 'Blueprint Vault (GitHub)',
     value: 'github.com/rusirasandul',
     href: 'https://github.com/rusirasandul',
   },
   {
     icon: Linkedin,
-    label: 'LinkedIn',
+    code: 'CH-03',
+    label: 'Stark Network (LinkedIn)',
     value: 'in/rusira-sandul',
     href: 'https://www.linkedin.com/in/rusira-sandul-b6bb87292',
   },
@@ -29,7 +32,7 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Thank you for your message! I'll get back to you soon.");
+    alert("Transmission received by J.A.R.V.I.S.! Rusira will respond shortly.");
     setFormData({ name: '', email: '', message: '' });
   };
 
@@ -39,13 +42,13 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section relative overflow-hidden">
-      <div className="pointer-events-none absolute bottom-0 right-1/4 -z-10 h-96 w-96 rounded-full bg-accent/10 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 -z-10 h-96 w-96 rounded-full bg-red-600/15 blur-[140px]" />
 
       <div className="container-width">
         <SectionHeading
-          eyebrow="Get in Touch"
-          title={<>Let&apos;s build something <span className="text-gradient">together</span></>}
-          description="Have a project in mind or just want to say hi? My inbox is always open."
+          eyebrow="Direct Comm Link // Stark Tower"
+          title={<>Initiate a <span className="text-gradient">Joint Protocol</span></>}
+          description="Have a high-impact mission, project, or collaboration in mind? Open a direct frequency."
           align="center"
         />
 
@@ -59,39 +62,48 @@ const Contact = () => {
             className="glass flex flex-col justify-between gap-8 rounded-3xl p-8"
           >
             <div>
-              <h3 className="font-display text-2xl font-semibold text-white">
-                Let&apos;s connect
+              <div className="mb-3 flex items-center justify-between font-mono text-xs text-cyan-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <Radio size={13} className="text-red-500 animate-pulse" />
+                  COMM-LINK // OPEN
+                </span>
+                <span className="text-amber-400">FREQ: 104.8 GHZ</span>
+              </div>
+              <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+                Establish Connection
               </h3>
-              <p className="mt-3 text-zinc-400">
-                I&apos;m always interested in new projects, opportunities, and conversations.
-                Whether you have a question or just want to say hi, feel free to reach out.
+              <p className="mt-3 text-zinc-300">
+                Always ready for ambitious engineering challenges, R&amp;D collaborations, and new opportunities.
+                Drop a transmission and J.A.R.V.I.S. will route it straight to my HUD.
               </p>
 
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-zinc-300">
-                <MapPin size={15} className="text-accent-light" />
-                Colombo, Sri Lanka
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-red-600/15 px-4 py-2 font-mono text-xs text-amber-200">
+                <MapPin size={14} className="text-cyan-400" />
+                SECTOR: COLOMBO, SRI LANKA
               </div>
             </div>
 
             <div className="space-y-3">
-              {CONTACTS.map(({ icon: Icon, label, value, href }) => (
+              {CONTACTS.map(({ icon: Icon, code, label, value, href }) => (
                 <a
                   key={label}
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all hover:border-accent/30 hover:bg-white/[0.05]"
+                  className="group flex items-center gap-4 rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.04] p-4 transition-all hover:border-amber-400/60 hover:bg-red-600/15"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-accent-light">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/30 bg-ink-900 text-amber-400">
                     <Icon size={19} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs uppercase tracking-wider text-zinc-500">{label}</div>
-                    <div className="truncate text-sm font-medium text-zinc-200">{value}</div>
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-cyan-400/80">
+                      // {code} · {label}
+                    </div>
+                    <div className="truncate font-semibold text-zinc-100">{value}</div>
                   </div>
                   <ArrowUpRight
                     size={16}
-                    className="text-zinc-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-light"
+                    className="text-cyan-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber-300"
                   />
                 </a>
               ))}
@@ -107,11 +119,15 @@ const Contact = () => {
             onSubmit={handleSubmit}
             className="glass rounded-3xl p-8"
           >
+            <div className="mb-5 flex items-center justify-between border-b border-cyan-400/20 pb-3 font-mono text-xs text-cyan-400">
+              <span>// TRANSMISSION CONSOLE</span>
+              <span className="text-amber-400">ENCRYPTED</span>
+            </div>
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <Field label="Name" name="name" value={formData.name} onChange={handleChange} />
+                <Field label="Operative Name" name="name" value={formData.name} onChange={handleChange} />
                 <Field
-                  label="Email"
+                  label="Return Frequency (Email)"
                   name="email"
                   type="email"
                   value={formData.email}
@@ -120,8 +136,8 @@ const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="mb-2 block text-sm font-medium text-zinc-300">
-                  Message
+                <label htmlFor="message" className="mb-2 block font-mono text-xs uppercase tracking-wider text-cyan-300">
+                  Mission Briefing / Message
                 </label>
                 <textarea
                   id="message"
@@ -130,7 +146,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  placeholder="Tell me about your idea..."
+                  placeholder="Transmit your project parameters or message..."
                   className="glass-input resize-none"
                 />
               </div>
@@ -139,10 +155,10 @@ const Contact = () => {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-semibold text-white transition-all hover:bg-accent-dark hover:shadow-glow"
+                className="btn-primary w-full !py-3.5"
               >
-                Send Message
-                <Send size={17} />
+                Transmit Message
+                <Send size={16} />
               </motion.button>
             </div>
           </motion.form>
@@ -162,7 +178,7 @@ interface FieldProps {
 
 const Field: React.FC<FieldProps> = ({ label, name, type = 'text', value, onChange }) => (
   <div>
-    <label htmlFor={name} className="mb-2 block text-sm font-medium text-zinc-300">
+    <label htmlFor={name} className="mb-2 block font-mono text-xs uppercase tracking-wider text-cyan-300">
       {label}
     </label>
     <input

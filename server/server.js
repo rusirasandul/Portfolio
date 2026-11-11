@@ -42,8 +42,8 @@ Answer based ONLY on the profile data provided above. Stay in character as JARVI
   } catch (error) {
     console.error('❌ JARVIS ERROR:', error.message);
     console.error('Full error:', error);
-    res.status(500).json({ 
-      reply: "My systems are currently experiencing technical difficulties. Please try again momentarily." 
+    res.status(500).json({
+      reply: "My systems are currently experiencing technical difficulties. Please try again momentarily."
     });
   }
 });

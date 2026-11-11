@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
+import { IronManHelmetIcon } from './StarkHud';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
@@ -58,19 +59,24 @@ const Navbar = () => {
         className={`flex w-full max-w-5xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-300 ${
           isScrolled
             ? 'glass shadow-card'
-            : 'border border-transparent bg-transparent'
+            : 'border border-cyan-400/15 bg-ink-900/55 backdrop-blur-md'
         }`}
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="group flex items-center gap-2.5"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-iris text-sm font-bold text-white shadow-glow-sm">
-            RS
+          <span className="grid h-10 w-10 place-items-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-red-600 via-red-800 to-ink-900 shadow-glow-sm">
+            <IronManHelmetIcon size={24} />
           </span>
-          <span className="hidden text-sm font-semibold text-zinc-100 sm:block">
-            Rusira Sandul
-          </span>
+          <div className="hidden text-left sm:block">
+            <div className="font-display text-xs font-bold uppercase tracking-[0.18em] text-zinc-100">
+              Rusira Sandul
+            </div>
+            <div className="font-mono text-[10px] tracking-widest text-cyan-400">
+              STARK.OS // MK-85
+            </div>
+          </div>
         </button>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -78,16 +84,16 @@ const Navbar = () => {
             <button
               key={id}
               onClick={() => scrollToSection(id)}
-              className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+              className={`relative rounded-full px-3.5 py-1.5 font-display text-xs uppercase tracking-wider font-semibold transition-colors ${
                 activeSection === id
-                  ? 'text-white'
-                  : 'text-zinc-400 hover:text-zinc-100'
+                  ? 'text-amber-300'
+                  : 'text-zinc-400 hover:text-cyan-300'
               }`}
             >
               {activeSection === id && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute inset-0 rounded-full bg-white/[0.08] ring-1 ring-white/10"
+                  className="absolute inset-0 rounded-full border border-cyan-400/45 bg-gradient-to-r from-red-600/25 via-amber-500/15 to-cyan-400/20 shadow-glow-sm"
                   transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
                 />
               )}
@@ -101,14 +107,14 @@ const Navbar = () => {
             href={CV_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-dark hover:shadow-glow-sm sm:inline-flex"
+            className="btn-primary !px-4 !py-2 !text-[11px] hidden sm:inline-flex"
           >
-            <Download size={15} />
-            Résumé
+            <Download size={14} />
+            Dossier
           </a>
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200 lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-xl border border-cyan-400/30 bg-cyan-400/[0.06] text-cyan-300 lg:hidden"
             aria-label="Toggle navigation menu"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -131,10 +137,10 @@ const Navbar = () => {
                   <button
                     key={id}
                     onClick={() => scrollToSection(id)}
-                    className={`rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors ${
+                    className={`rounded-xl px-4 py-3 text-left font-display text-xs uppercase tracking-wider font-semibold transition-colors ${
                       activeSection === id
-                        ? 'bg-accent/15 text-accent-light'
-                        : 'text-zinc-300 hover:bg-white/5'
+                        ? 'border border-amber-400/40 bg-red-600/20 text-amber-300'
+                        : 'text-zinc-300 hover:bg-cyan-400/10 hover:text-cyan-300'
                     }`}
                   >
                     {label}
@@ -145,10 +151,10 @@ const Navbar = () => {
                 href={CV_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-white"
+                className="btn-primary mt-2 flex w-full justify-center !py-3"
               >
                 <Download size={15} />
-                Download Résumé
+                Download Dossier (CV)
               </a>
             </div>
           </motion.div>

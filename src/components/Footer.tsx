@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { IronManHelmetIcon } from './StarkHud';
 
 const CV_URL =
   'https://drive.google.com/file/d/1fKUmOiahHyCtY5J0KmwEKH05yOmuFUSd/view?usp=sharing';
@@ -20,19 +21,26 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative border-t border-white/[0.06] pt-16 pb-8">
+    <footer className="relative border-t border-cyan-400/20 bg-ink-950/80 pt-16 pb-8">
       <div className="container-width px-5 sm:px-8">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2">
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-iris text-sm font-bold text-white">
-                RS
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-red-600 via-red-800 to-ink-900 shadow-glow-sm">
+                <IronManHelmetIcon size={24} />
               </span>
-              <span className="font-display text-lg font-semibold text-white">Rusira Sandul</span>
+              <div>
+                <span className="font-display text-base font-bold uppercase tracking-wider text-white">
+                  Rusira Sandul
+                </span>
+                <div className="font-mono text-[10px] tracking-widest text-cyan-400">
+                  STARK INDUSTRIES // MARK LXXXV
+                </div>
+              </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-500">
-              Software Engineer &amp; BSc Physical Science undergraduate (USJ). Building
-              AI-powered solutions and exploring the future of cyber security.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
+              Software Engineer &amp; Dual-Degree Undergraduate (Westminster CS + USJ Physical Science).
+              Forging AI-powered architectures and next-generation cyber defense systems.
             </p>
             <div className="mt-5 flex gap-3">
               {SOCIALS.map(({ href, icon: Icon, label }) => (
@@ -42,7 +50,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all hover:-translate-y-1 hover:border-accent/50 hover:text-accent-light"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-cyan-400/25 bg-cyan-400/[0.05] text-cyan-300 transition-all hover:-translate-y-1 hover:border-amber-400 hover:text-amber-300"
                 >
                   <Icon size={18} />
                 </a>
@@ -51,48 +59,53 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="mb-4 font-display text-sm font-semibold text-white">Quick Links</h3>
+            <h3 className="mb-4 font-display text-xs font-bold uppercase tracking-widest text-amber-400">
+              // Navigation
+            </h3>
             <ul className="space-y-3 text-sm">
-              <li><FooterLink href="#about">About Me</FooterLink></li>
-              <li><FooterLink href="#projects">Projects</FooterLink></li>
-              <li><FooterLink href="#achievements">Live Feed</FooterLink></li>
+              <li><FooterLink href="#about">Pilot Dossier</FooterLink></li>
+              <li><FooterLink href="#projects">Hall of Armor</FooterLink></li>
+              <li><FooterLink href="#achievements">Satellite Feed</FooterLink></li>
               <li>
                 <a
                   href={CV_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 transition-colors hover:text-accent-light"
+                  className="text-zinc-400 transition-colors hover:text-cyan-300"
                 >
-                  Download CV
+                  Download Dossier (CV)
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="mb-4 font-display text-sm font-semibold text-white">Resources</h3>
+            <h3 className="mb-4 font-display text-xs font-bold uppercase tracking-widest text-amber-400">
+              // Subsystems
+            </h3>
             <ul className="space-y-3 text-sm">
-              <li><FooterLink href="#skills">Tech Skills</FooterLink></li>
+              <li><FooterLink href="#skills">Technical Arsenal</FooterLink></li>
               <li>
                 <button
                   onClick={openAssistant}
-                  className="text-left text-zinc-500 transition-colors hover:text-accent-light"
+                  className="text-left text-zinc-400 transition-colors hover:text-cyan-300"
                 >
-                  Ask the AI Assistant
+                  Summon J.A.R.V.I.S. AI
                 </button>
               </li>
-              <li><FooterLink href="#contact">Contact</FooterLink></li>
+              <li><FooterLink href="/coffeewithme">Stark Café Briefing</FooterLink></li>
+              <li><FooterLink href="#contact">Direct Comm Link</FooterLink></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-zinc-600 sm:flex-row">
-          <p>© {currentYear} Rusira Sandul. Crafted with care.</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cyan-400/15 pt-8 font-mono text-xs text-zinc-500 sm:flex-row">
+          <p>© {currentYear} RUSIRA SANDUL // POWERED BY ARC REACTOR TELEMETRY.</p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-zinc-400 transition-all hover:border-accent/40 hover:text-accent-light"
+            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/[0.06] px-4 py-2 text-cyan-300 transition-all hover:border-amber-400 hover:text-amber-300"
           >
-            Back to top
+            ENGAGE THRUSTERS (TOP)
             <ArrowUp size={14} />
           </button>
         </div>
@@ -102,7 +115,7 @@ const Footer = () => {
 };
 
 const FooterLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="text-zinc-500 transition-colors hover:text-accent-light">
+  <a href={href} className="text-zinc-400 transition-colors hover:text-cyan-300">
     {children}
   </a>
 );

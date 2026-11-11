@@ -84,49 +84,50 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
   // Theme tokens for coffee vs romantic date mode
   const theme = isDate
     ? {
-        badgeBg: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 shadow-[0_0_22px_-4px_rgba(244,63,94,0.75)]',
-        iconColor: 'text-rose-400',
-        chip: '!border-rose-400/35 !bg-rose-500/10 !text-rose-200',
-        pillActive: 'border-rose-400/60 bg-rose-500/20 text-rose-100 shadow-[0_0_20px_-6px_rgba(244,63,94,0.5)]',
-        cardActive: 'border-rose-400/70 bg-rose-500/[0.10] shadow-[0_0_32px_-10px_rgba(244,63,94,0.65)]',
-        checkBadge: 'bg-rose-500',
-        mapBorder: 'border-rose-400/35',
-        mapBarBg: 'bg-rose-500/[0.08]',
-        accentText: 'text-rose-300',
-        accentLink: 'text-rose-300 hover:text-rose-200',
-        dayActive: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 font-semibold text-white shadow-[0_0_22px_-5px_rgba(244,63,94,0.85)]',
-        dayHover: 'text-zinc-200 hover:bg-rose-500/15',
-        weekdayDot: 'bg-rose-400',
-        weekendDot: 'bg-pink-300',
-        slotActive: 'border-rose-400 bg-rose-500/25 font-semibold text-rose-100 shadow-[0_0_18px_-6px_rgba(244,63,94,0.6)]',
-        slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-rose-400/40',
-        summaryBox: 'border-rose-400/25 bg-rose-500/[0.07]',
-        submitBtn: 'bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-600 hover:shadow-[0_0_34px_-6px_rgba(244,63,94,0.85)]',
-        calBtnHover: 'hover:border-rose-400/40',
-        cardShell: 'glass rounded-3xl border border-rose-500/15',
-      }
+      badgeBg: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 shadow-[0_0_22px_-4px_rgba(244,63,94,0.75)]',
+      iconColor: 'text-rose-400',
+      chip: '!border-rose-400/35 !bg-rose-500/10 !text-rose-200',
+      pillActive: 'border-rose-400/60 bg-rose-500/20 text-rose-100 shadow-[0_0_20px_-6px_rgba(244,63,94,0.5)]',
+      cardActive: 'border-rose-400/70 bg-rose-500/[0.10] shadow-[0_0_32px_-10px_rgba(244,63,94,0.65)]',
+      checkBadge: 'bg-rose-500',
+      mapBorder: 'border-rose-400/35',
+      mapBarBg: 'bg-rose-500/[0.08]',
+      accentText: 'text-rose-300',
+      accentLink: 'text-rose-300 hover:text-rose-200',
+      dayActive: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 font-semibold text-white shadow-[0_0_22px_-5px_rgba(244,63,94,0.85)]',
+      dayHover: 'text-zinc-200 hover:bg-rose-500/15',
+      weekdayDot: 'bg-rose-400',
+      weekendDot: 'bg-pink-300',
+      slotActive: 'border-rose-400 bg-rose-500/25 font-semibold text-rose-100 shadow-[0_0_18px_-6px_rgba(244,63,94,0.6)]',
+      slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-rose-400/40',
+      summaryBox: 'border-rose-400/25 bg-rose-500/[0.07]',
+      submitBtn: 'bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-600 hover:shadow-[0_0_34px_-6px_rgba(244,63,94,0.85)]',
+      calBtnHover: 'hover:border-rose-400/40',
+      cardShell: 'glass rounded-3xl border border-rose-500/15',
+
+    }
     : {
-        badgeBg: 'bg-gradient-to-br from-amber-500 to-orange-600 shadow-[0_0_18px_-4px_rgba(245,158,11,0.6)]',
-        iconColor: 'text-amber-400',
-        chip: '!border-amber-500/30 !bg-amber-500/10 !text-amber-200',
-        pillActive: 'border-amber-400/50 bg-amber-500/15 text-amber-100',
-        cardActive: 'border-amber-400/60 bg-amber-500/[0.08] shadow-[0_0_30px_-10px_rgba(245,158,11,0.6)]',
-        checkBadge: 'bg-amber-500',
-        mapBorder: 'border-amber-400/30',
-        mapBarBg: 'bg-amber-500/[0.06]',
-        accentText: 'text-amber-300',
-        accentLink: 'text-amber-300 hover:text-amber-200',
-        dayActive: 'bg-gradient-to-br from-amber-500 to-orange-600 font-semibold text-white shadow-[0_0_20px_-6px_rgba(245,158,11,0.8)]',
-        dayHover: 'text-zinc-200 hover:bg-amber-500/15',
-        weekdayDot: 'bg-amber-400',
-        weekendDot: 'bg-sky-400',
-        slotActive: 'border-amber-400 bg-amber-500/20 font-semibold text-amber-100',
-        slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-amber-400/40',
-        summaryBox: 'border-amber-400/20 bg-amber-500/[0.05]',
-        submitBtn: 'bg-gradient-to-r from-amber-500 to-orange-600 hover:shadow-[0_0_30px_-8px_rgba(245,158,11,0.8)]',
-        calBtnHover: 'hover:border-amber-400/40',
-        cardShell: 'glass rounded-3xl',
-      };
+      badgeBg: 'border border-amber-400/60 bg-gradient-to-br from-red-600 via-red-700 to-amber-500 shadow-[0_0_20px_-4px_rgba(225,29,47,0.75)]',
+      iconColor: 'text-amber-400',
+      chip: '!border-cyan-400/35 !bg-cyan-400/10 !text-cyan-200',
+      pillActive: 'border-amber-400/70 bg-gradient-to-r from-red-600/35 to-amber-500/25 text-amber-200 shadow-[0_0_18px_-5px_rgba(225,29,47,0.65)]',
+      cardActive: 'border-amber-400/75 bg-red-600/[0.12] shadow-[0_0_32px_-8px_rgba(225,29,47,0.7)]',
+      checkBadge: 'bg-red-600 border border-amber-400',
+      mapBorder: 'border-cyan-400/40',
+      mapBarBg: 'bg-cyan-400/[0.08]',
+      accentText: 'text-amber-300',
+      accentLink: 'text-cyan-300 hover:text-amber-300',
+      dayActive: 'border border-amber-300 bg-gradient-to-br from-red-600 via-red-700 to-amber-500 font-bold text-white shadow-[0_0_22px_-4px_rgba(225,29,47,0.85)]',
+      dayHover: 'text-zinc-200 hover:bg-cyan-400/15 hover:text-cyan-200',
+      weekdayDot: 'bg-amber-400',
+      weekendDot: 'bg-cyan-400',
+      slotActive: 'border-amber-400 bg-red-600/30 font-bold text-amber-200 shadow-[0_0_16px_-4px_rgba(225,29,47,0.65)]',
+      slotHover: 'border-cyan-400/20 bg-white/[0.02] text-zinc-200 hover:border-cyan-400/60 hover:text-cyan-200',
+      summaryBox: 'border-cyan-400/35 bg-cyan-400/[0.06]',
+      submitBtn: 'border border-amber-400/70 bg-gradient-to-r from-red-600 via-red-700 to-amber-500 hover:shadow-[0_0_34px_-6px_rgba(225,29,47,0.9)]',
+      calBtnHover: 'hover:border-cyan-400/60 hover:text-cyan-200',
+      cardShell: 'glass rounded-3xl',
+    };
 
   // ---- Existing bookings (shared between /coffeewithme and /datewithme) ----
   const loadBusy = useCallback(async (): Promise<BusyMap | null> => {
@@ -205,27 +206,26 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
   const calendarLink =
     ready && selectedDay && time !== null && spot
       ? googleCalendarUrl({
-          day: selectedDay,
-          start: time,
-          duration,
-          title: eventTitle,
-          details: [
-            form.topic && `${isDate ? 'Sweet note / vibe' : 'Topic'}: ${form.topic}`,
-            form.message,
-            `Map: ${mapLinkUrl(spot.query)}`,
-            isDate ? 'Booked via secret /datewithme invite 💖' : `Booked via ${COFFEE_CONFIG.pageUrl}`,
-          ]
-            .filter(Boolean)
-            .join('\n\n'),
-          location: locationText,
-        })
+        day: selectedDay,
+        start: time,
+        duration,
+        title: eventTitle,
+        details: [
+          form.topic && `${isDate ? 'Sweet note / vibe' : 'Topic'}: ${form.topic}`,
+          form.message,
+          `Map: ${mapLinkUrl(spot.query)}`,
+          isDate ? 'Booked via secret /datewithme invite 💖' : `Booked via ${COFFEE_CONFIG.pageUrl}`,
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
+        location: locationText,
+      })
       : '';
 
   const mailtoLink = `mailto:${COFFEE_CONFIG.ownerEmail}?subject=${encodeURIComponent(
     isDate ? `💖 Our date – ${form.name}` : `Coffee meeting request – ${form.name}`
   )}&body=${encodeURIComponent(
-    `Hi Rusira,\n\n${
-      isDate ? "I'd love to go on this date with you! 💖" : "I'd love to meet for coffee."
+    `Hi Rusira,\n\n${isDate ? "I'd love to go on this date with you! 💖" : "I'd love to meet for coffee."
     }\n\nWhen: ${whenText}\nWhere: ${locationText}\n${isDate ? 'Vibe / cravings' : 'Topic'}: ${form.topic}\n\n${form.message}\n\n${form.name}\n${form.email}\n${form.phone}`
   )}`;
 
@@ -355,9 +355,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
         className={`${theme.cardShell} mx-auto max-w-xl p-8 text-center`}
       >
         <span
-          className={`mx-auto grid h-16 w-16 place-items-center rounded-full ${
-            isDate ? 'bg-rose-500/20 text-rose-400 shadow-[0_0_30px_-5px_rgba(244,63,94,0.7)]' : 'bg-emerald-500/15 text-emerald-400'
-          }`}
+          className={`mx-auto grid h-16 w-16 place-items-center rounded-full ${isDate ? 'bg-rose-500/20 text-rose-400 shadow-[0_0_30px_-5px_rgba(244,63,94,0.7)]' : 'bg-emerald-500/15 text-emerald-400'
+            }`}
         >
           {isDate ? <Heart size={30} className="fill-rose-400/30" /> : <Check size={30} />}
         </span>
@@ -399,9 +398,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
             href={confirmedCalendar}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white transition ${
-              isDate ? theme.submitBtn : 'btn-primary'
-            }`}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white transition ${isDate ? theme.submitBtn : 'btn-primary'
+              }`}
           >
             <CalendarPlus size={17} /> Add to Google Calendar
           </a>
@@ -461,11 +459,10 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
               key={a.id}
               type="button"
               onClick={() => setAreaId(a.id)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-all ${
-                a.id === areaId
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-all ${a.id === areaId
                   ? theme.pillActive
                   : 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-zinc-200'
-              }`}
+                }`}
             >
               {a.name}
               <span className="ml-1.5 text-[11px] text-zinc-500">{a.spots.length}</span>
@@ -481,9 +478,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
                 key={s.id}
                 type="button"
                 onClick={() => setSpot(s)}
-                className={`group overflow-hidden rounded-2xl border text-left transition-all ${
-                  active ? theme.cardActive : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
-                }`}
+                className={`group overflow-hidden rounded-2xl border text-left transition-all ${active ? theme.cardActive : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
+                  }`}
               >
                 <div className="relative h-32 overflow-hidden bg-ink-800">
                   <iframe
@@ -560,9 +556,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
               key={d}
               type="button"
               onClick={() => changeDuration(d)}
-              className={`rounded-lg border px-3 py-1.5 transition ${
-                d === duration ? theme.pillActive : 'border-white/10 text-zinc-400 hover:text-zinc-200'
-              }`}
+              className={`rounded-lg border px-3 py-1.5 transition ${d === duration ? theme.pillActive : 'border-white/10 text-zinc-400 hover:text-zinc-200'
+                }`}
             >
               {d} min
             </button>
@@ -615,16 +610,14 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
                       setDateKey(cell.key);
                       setTime(null);
                     }}
-                    className={`relative aspect-square rounded-xl text-sm transition ${
-                      active ? theme.dayActive : enabled ? theme.dayHover : 'cursor-not-allowed text-zinc-700'
-                    }`}
+                    className={`relative aspect-square rounded-xl text-sm transition ${active ? theme.dayActive : enabled ? theme.dayHover : 'cursor-not-allowed text-zinc-700'
+                      }`}
                   >
                     {cell.day}
                     {enabled && !active && (
                       <span
-                        className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full ${
-                          cell.isWeekend ? theme.weekendDot : theme.weekdayDot
-                        }`}
+                        className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full ${cell.isWeekend ? theme.weekendDot : theme.weekdayDot
+                          }`}
                       />
                     )}
                   </button>
@@ -653,9 +646,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
                       key={t}
                       type="button"
                       onClick={() => setTime(t)}
-                      className={`rounded-xl border px-2 py-2.5 text-sm transition ${
-                        t === time ? theme.slotActive : theme.slotHover
-                      }`}
+                      className={`rounded-xl border px-2 py-2.5 text-sm transition ${t === time ? theme.slotActive : theme.slotHover
+                        }`}
                     >
                       {formatTime(t)}
                     </button>

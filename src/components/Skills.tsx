@@ -4,27 +4,31 @@ import SectionHeading from './SectionHeading';
 
 const SKILL_CATEGORIES = [
   {
-    title: 'Frontend',
+    code: 'SUBSYS-01 // HUD & INTERFACES',
+    title: 'Frontend Armory',
     icon: Layout,
-    color: 'text-accent-light',
+    color: 'text-cyan-400',
     skills: ['React', 'Next.js', 'Three.js', 'Framer Motion', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    title: 'Backend',
+    code: 'SUBSYS-02 // CORE REACTOR',
+    title: 'Backend Thrusters',
     icon: Server,
-    color: 'text-iris',
+    color: 'text-amber-400',
     skills: ['Java', 'Spring Boot', 'Python', 'C#', 'Node.js', 'Nest.js', 'Express', '.NET', 'RESTful APIs'],
   },
   {
-    title: 'Database',
+    code: 'SUBSYS-03 // MEMORY BANKS',
+    title: 'Data Vaults',
     icon: Database,
-    color: 'text-emerald-400',
+    color: 'text-red-400',
     skills: ['MySQL', 'MongoDB', 'PostgreSQL'],
   },
   {
+    code: 'SUBSYS-04 // FLIGHT DIAGNOSTICS',
     title: 'Tools & Deployment',
     icon: Wrench,
-    color: 'text-sky-glow',
+    color: 'text-amber-300',
     skills: ['Git', 'GitHub', 'IntelliJ IDEA', 'VS Code', 'Jira', 'Postman', 'Excel'],
   },
 ];
@@ -34,9 +38,9 @@ const Skills = () => {
     <section id="skills" className="section relative">
       <div className="container-width">
         <SectionHeading
-          eyebrow="Skills & Expertise"
-          title={<>My <span className="text-gradient">technical toolkit</span></>}
-          description="Technologies and tools I reach for to design, build, and ship."
+          eyebrow="Suit Telemetry // Weapons & Subsystems"
+          title={<>Technical <span className="text-gradient">Arsenal</span></>}
+          description="Core languages, frameworks, and tactical tools powering every Mark-series deployment."
           align="center"
         />
 
@@ -52,11 +56,15 @@ const Skills = () => {
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 className="glass glass-hover rounded-3xl p-7"
               >
+                <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-widest text-cyan-400/80">
+                  <span>// {category.code}</span>
+                  <span className="text-amber-400">ONLINE</span>
+                </div>
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.03]">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl border border-cyan-400/30 bg-cyan-400/[0.06]">
                     <Icon size={20} className={category.color} />
                   </span>
-                  <h3 className="font-display text-xl font-semibold text-white">
+                  <h3 className="font-display text-lg font-bold uppercase tracking-wider text-white">
                     {category.title}
                   </h3>
                 </div>
@@ -65,7 +73,7 @@ const Skills = () => {
                     <motion.span
                       key={skill}
                       whileHover={{ y: -2 }}
-                      className="cursor-default rounded-lg border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-accent/40 hover:text-white"
+                      className="cursor-default rounded-lg border border-cyan-400/25 bg-cyan-400/[0.06] px-3.5 py-2 font-mono text-xs font-semibold text-cyan-100 transition-all hover:border-amber-400 hover:bg-red-600/25 hover:text-amber-300"
                     >
                       {skill}
                     </motion.span>
