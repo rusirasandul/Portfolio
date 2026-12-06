@@ -4,84 +4,106 @@ import SectionHeading from './SectionHeading';
 
 const SKILL_CATEGORIES = [
   {
-    code: 'SUBSYS-01 // HUD & INTERFACES',
-    title: 'Frontend Armory',
+    num: '01',
+    title: 'Frontend & Interface Engineering',
+    subtitle: 'Component architecture, motion systems, and accessible web applications',
     icon: Layout,
-    color: 'text-cyan-400',
-    skills: ['React', 'Next.js', 'Three.js', 'Framer Motion', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+    skills: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Three.js',
+      'Angular',
+      'HTML5 & CSS3',
+    ],
   },
   {
-    code: 'SUBSYS-02 // CORE REACTOR',
-    title: 'Backend Thrusters',
+    num: '02',
+    title: 'Backend & Distributed Systems',
+    subtitle: 'Service-oriented backends, message streaming, and enterprise APIs',
     icon: Server,
-    color: 'text-amber-400',
-    skills: ['Java', 'Spring Boot', 'Python', 'C#', 'Node.js', 'Nest.js', 'Express', '.NET', 'RESTful APIs'],
+    skills: [
+      'Java',
+      'Spring Boot',
+      'Python',
+      'Node.js',
+      'NestJS',
+      'Express',
+      'C# / .NET',
+      'Apache Kafka',
+      'RESTful APIs',
+    ],
   },
   {
-    code: 'SUBSYS-03 // MEMORY BANKS',
-    title: 'Data Vaults',
+    num: '03',
+    title: 'Data Persistence & Caching',
+    subtitle: 'Relational modeling, document stores, and low-latency caching',
     icon: Database,
-    color: 'text-red-400',
-    skills: ['MySQL', 'MongoDB', 'PostgreSQL'],
+    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Pandas & SciPy'],
   },
   {
-    code: 'SUBSYS-04 // FLIGHT DIAGNOSTICS',
-    title: 'Tools & Deployment',
+    num: '04',
+    title: 'Engineering Tooling & Delivery',
+    subtitle: 'Version control, API verification, and agile project workflows',
     icon: Wrench,
-    color: 'text-amber-300',
-    skills: ['Git', 'GitHub', 'IntelliJ IDEA', 'VS Code', 'Jira', 'Postman', 'Excel'],
+    skills: ['Git & GitHub', 'IntelliJ IDEA', 'VS Code', 'Postman', 'Jira', 'Linux CLI'],
   },
 ];
 
 const Skills = () => {
   return (
-    <section id="skills" className="section relative">
+    <section id="skills" className="section section-divider relative">
       <div className="container-width">
         <SectionHeading
-          eyebrow="Suit Telemetry // Weapons & Subsystems"
-          title={<>Technical <span className="text-gradient">Arsenal</span></>}
-          description="Core languages, frameworks, and tactical tools powering every Mark-series deployment."
-          align="center"
+          index="05"
+          eyebrow="Technical Capabilities"
+          title={
+            <>
+              Core <span className="serif-italic font-normal text-[1.08em]">engineering stack.</span>
+            </>
+          }
+          description="Languages, frameworks, and infrastructure tools relied upon to take systems from design to production."
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {SKILL_CATEGORIES.map((category, index) => {
-            const Icon = category.icon;
-            return (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="glass glass-hover rounded-3xl p-7"
-              >
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-widest text-cyan-400/80">
-                  <span>// {category.code}</span>
-                  <span className="text-amber-400">ONLINE</span>
+        {/* Structured Horizontal Specification Matrix */}
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {SKILL_CATEGORIES.map(({ num, title, subtitle, icon: Icon, skills }, index) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:items-center md:gap-8"
+            >
+              <div className="flex items-start gap-4 md:col-span-5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.02] text-accent">
+                  <Icon size={18} />
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs text-zinc-500">{num}</span>
+                    <h3 className="text-base font-semibold text-zinc-100">{title}</h3>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-500">{subtitle}</p>
                 </div>
-                <div className="mb-5 flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl border border-cyan-400/30 bg-cyan-400/[0.06]">
-                    <Icon size={20} className={category.color} />
+              </div>
+
+              <div className="flex flex-wrap gap-2 md:col-span-7">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-white/[0.09] bg-white/[0.025] px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-accent/45 hover:text-accent-light"
+                  >
+                    {skill}
                   </span>
-                  <h3 className="font-display text-lg font-bold uppercase tracking-wider text-white">
-                    {category.title}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {category.skills.map((skill) => (
-                    <motion.span
-                      key={skill}
-                      whileHover={{ y: -2 }}
-                      className="cursor-default rounded-lg border border-cyan-400/25 bg-cyan-400/[0.06] px-3.5 py-2 font-mono text-xs font-semibold text-cyan-100 transition-all hover:border-amber-400 hover:bg-red-600/25 hover:text-amber-300"
-                    >
-                      {skill}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

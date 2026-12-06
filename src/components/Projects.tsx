@@ -1,23 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Cpu, Globe, Database, Layers, ArrowUpRight } from 'lucide-react';
+import { Github, ArrowUpRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 
 interface FlagshipProject {
   id: number;
-  mark: string;
+  num: string;
+  category: string;
   title: string;
-  status: string;
-  role?: string;
+  highlight?: string;
   tech: string[];
   description: string;
+  architecture: string;
   links: { github: string; live: string };
-  icon: React.ReactNode;
 }
 
 interface ArchiveProject {
   id: number;
-  mark: string;
+  year: string;
   title: string;
   desc: string;
   tech: string[];
@@ -27,230 +27,244 @@ interface ArchiveProject {
 const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 1,
-    mark: 'MARK LXXXV // DISTRIBUTED CORE',
-    title: 'Enterprise Event Management System',
-    status: 'Flagship',
+    num: '01',
+    category: 'Distributed Systems',
+    title: 'Enterprise Event Management Platform',
+    highlight: '5,000+ Concurrent Users',
     tech: ['Java 21', 'Spring Boot 3.2', 'Apache Kafka', 'Redis', 'PostgreSQL', 'Microservices'],
     description:
-      'A production-grade distributed system engineered to sustain 5,000+ concurrent users. Event-driven architecture with Kafka for async processing, Redis for millisecond-latency caching, and a QR-based real-time check-in shield preventing fraud.',
-    links: { github: '#', live: '#' },
-    icon: <Cpu size={22} className="text-amber-400" />,
+      'A high-throughput, event-driven platform engineered for large-scale conferences and ticketing. Combines asynchronous message streaming via Apache Kafka, sub-millisecond state caching in Redis, and cryptographic QR check-in validation.',
+    architecture: 'Event-Driven Microservices',
+    links: { github: 'https://github.com/rusirasandul', live: '#' },
   },
   {
     id: 2,
-    mark: 'MARK L // CAMPUS NEXUS',
-    title: 'UniSync',
-    role: 'CodeSprint X Semifinalist',
-    status: 'In Dev',
-    tech: ['React.js', 'Spring Boot', 'PostgreSQL', 'Microservices Planned'],
+    num: '02',
+    category: 'Full-Stack Platform',
+    title: 'UniSync — Campus Digital Ecosystem',
+    highlight: 'CodeSprint X Semifinalist',
+    tech: ['React', 'Spring Boot', 'PostgreSQL', 'REST APIs', 'Microservices'],
     description:
-      'A comprehensive campus life platform connecting students. Selected as a Semifinalist at IIT\u2019s CodeSprint X. Transitioning from monolithic to microservice architecture to scale user interactions.',
-    links: { github: '#', live: '#' },
-    icon: <Globe size={22} className="text-cyan-400" />,
+      'An integrated academic collaboration and campus-life platform connecting university cohorts, societies, and events. Recognized as a Semifinalist at IIT CodeSprint X and actively evolving toward a modular service architecture.',
+    architecture: 'Modular Full-Stack Web Application',
+    links: { github: 'https://github.com/rusirasandul', live: '#' },
   },
   {
     id: 3,
-    mark: 'MARK XLII // BIO-TELEMETRY',
-    title: 'RIS Model Predicting Algorithm',
-    status: 'Research',
-    tech: ['Python', 'Flask', 'SciPy', 'Machine Learning', 'Data Modeling'],
+    num: '03',
+    category: 'Scientific Computing & ML',
+    title: 'Epidemiological SIR Forecasting Engine',
+    highlight: 'Research & Simulation',
+    tech: ['Python', 'Flask', 'SciPy', 'Machine Learning', 'Differential Modeling'],
     description:
-      'An end-to-end epidemiological solution forecasting avian disease spread using the SIR model. Features a CLI predictor and a Flask HUD dashboard for real-time visualization of infection trajectories.',
-    links: { github: '#', live: '#' },
-    icon: <Database size={22} className="text-red-400" />,
+      'An end-to-end epidemiological modeling suite forecasting avian disease transmission trajectories using compartmental SIR differential equations, paired with a CLI simulator and real-time interactive Flask visualization dashboard.',
+    architecture: 'Mathematical Modeling + Web Analytics',
+    links: { github: 'https://github.com/rusirasandul', live: '#' },
   },
   {
     id: 4,
-    mark: 'MARK VII // NEURAL REST',
-    title: 'Luna Rest: Sleep Tracking System',
-    status: 'AI / ML',
-    tech: ['Machine Learning', 'React', 'Spring Boot', 'Wearable Integration'],
+    num: '04',
+    category: 'Applied Machine Learning',
+    title: 'Luna Rest — Predictive Sleep Analytics',
+    highlight: 'Wearable AI Integration',
+    tech: ['Machine Learning', 'React', 'Spring Boot', 'Wearable Telemetry'],
     description:
-      'AI-powered platform predicting sleep quality (1\u201310 scale) for undergraduates. Integrates with wearables to deliver personalized recommendations and study schedule optimization.',
-    links: { github: '#', live: '#' },
-    icon: <Layers size={22} className="text-amber-300" />,
+      'A predictive wellness platform designed for university students, scoring sleep quality on a calibrated 1–10 index from biometric signals and generating personalized study-and-recovery schedules.',
+    architecture: 'Predictive ML Pipeline + Full-Stack App',
+    links: { github: 'https://github.com/rusirasandul', live: '#' },
   },
 ];
 
 const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
     id: 5,
-    mark: 'MK-05',
-    title: "J'Pythors Data Analytics",
-    desc: 'NLP & Data Viz case study using Hugging Face models and Plotly Dash.',
-    tech: ['Python', 'Pandas', 'NLP', 'Dash'],
+    year: '2025',
+    title: "J'Pythors NLP & Data Analytics",
+    desc: 'Sentiment & NLP case study utilizing Hugging Face transformers and Plotly Dash.',
+    tech: ['Python', 'Pandas', 'Hugging Face', 'Dash'],
     link: 'https://github.com/rusirasandul/J-Pythors-',
   },
   {
     id: 6,
-    mark: 'MK-04',
-    title: 'Real-Time Ticketing System',
-    desc: 'Event ticketing simulation using the Producer-Consumer pattern.',
-    tech: ['Java', 'Angular', 'Concurrency'],
+    year: '2024',
+    title: 'Real-Time Event Ticketing Engine',
+    desc: 'Concurrent ticket allocation simulation implementing the Producer–Consumer pattern.',
+    tech: ['Java', 'Angular', 'Multithreading'],
     link: 'https://github.com/rusirasandul/Real-Time-Ticket-management-Syatem',
   },
   {
     id: 7,
-    mark: 'MK-03',
-    title: 'Plane Management System',
-    desc: 'Java CLI application for booking seats and managing flight data.',
-    tech: ['Java', 'OOP', 'File Handling'],
+    year: '2024',
+    title: 'Aviation Seat & Manifest Manager',
+    desc: 'Object-oriented Java CLI suite for seat reservation and flight manifest persistence.',
+    tech: ['Java', 'OOP', 'File I/O'],
     link: 'https://github.com/rusirasandul/Plane-Manegement-IIT',
   },
   {
     id: 8,
-    mark: 'MK-02',
-    title: 'Personal Portfolio v1',
-    desc: 'Responsive portfolio site built for the Client-Side Development module.',
+    year: '2024',
+    title: 'Sustainable Energy Portal',
+    desc: 'Collaborative web experience highlighting clean-energy initiatives and solutions.',
     tech: ['HTML5', 'CSS3', 'JavaScript'],
-    link: 'https://github.com/rusirasandul/Portfolio',
-  },
-  {
-    id: 9,
-    mark: 'MK-01',
-    title: 'Sustainable Energy Site',
-    desc: 'Group project website focusing on eco-friendly energy solutions.',
-    tech: ['HTML', 'CSS', 'JS'],
     link: 'https://github.com/rusirasandul/Shop-Website',
   },
   {
-    id: 10,
-    mark: 'MK-00',
-    title: 'Academic Credit Predictor',
-    desc: 'Python utility to calculate credits based on student marks.',
-    tech: ['Python', 'Logic'],
-    link: '#',
+    id: 9,
+    year: '2023',
+    title: 'Academic Progression Predictor',
+    desc: 'Rule-based Python utility evaluating university credit progression outcomes.',
+    tech: ['Python', 'Validation Logic'],
+    link: 'https://github.com/rusirasandul',
   },
 ];
 
-const FlagshipCard: React.FC<{ project: FlagshipProject; index: number }> = ({
-  project,
-  index,
-}) => (
-  <motion.div
-    initial={{ opacity: 0, y: 24 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-60px' }}
-    transition={{ duration: 0.5, delay: index * 0.08 }}
-    className="group glass glass-hover relative overflow-hidden rounded-3xl p-7"
-  >
-    <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red-600/20 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
-
-    <div className="relative z-10">
-      <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-cyan-400/80">
-        <span>// {project.mark}</span>
-        <span className="text-amber-400">PWR: ONLINE</span>
-      </div>
-
-      <div className="mb-5 flex items-start justify-between">
-        <div className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-400/30 bg-cyan-400/[0.06] transition-colors group-hover:border-amber-400/60">
-          {project.icon}
-        </div>
-        <span className="rounded-full border border-amber-400/45 bg-red-600/20 px-3 py-1 font-mono text-xs font-semibold text-amber-300">
-          {project.role || project.status}
-        </span>
-      </div>
-
-      <h3 className="font-display text-lg font-bold uppercase tracking-wide text-white transition-colors group-hover:text-amber-300">
-        {project.title}
-      </h3>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-300">{project.description}</p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.tech.map((t) => (
-          <span key={t} className="chip">{t}</span>
-        ))}
-      </div>
-
-      <div className="mt-6 flex gap-5 border-t border-cyan-400/15 pt-5">
-        <a
-          href={project.links.github}
-          className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-wider font-semibold text-cyan-300 transition-colors hover:text-amber-300"
-        >
-          <Github size={16} /> Blueprints (Code)
-        </a>
-        <a
-          href={project.links.live}
-          className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-wider font-semibold text-amber-300 transition-colors hover:text-cyan-300"
-        >
-          <ExternalLink size={16} /> Launch Suit
-        </a>
-      </div>
-    </div>
-  </motion.div>
-);
-
-const ArchiveCard: React.FC<{ project: ArchiveProject; index: number }> = ({
-  project,
-  index,
-}) => (
-  <motion.a
-    href={project.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.4, delay: index * 0.05 }}
-    className="group glass glass-hover flex flex-col rounded-2xl p-5"
-  >
-    <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-widest text-cyan-400/75">
-      <span>// {project.mark}</span>
-      <span className="text-amber-400/80">ARCHIVED</span>
-    </div>
-    <div className="mb-2 flex items-start justify-between gap-2">
-      <h4 className="font-display text-sm font-bold uppercase tracking-wide text-zinc-100 transition-colors group-hover:text-amber-300">
-        {project.title}
-      </h4>
-      <ArrowUpRight
-        size={16}
-        className="shrink-0 text-cyan-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber-300"
-      />
-    </div>
-    <p className="mb-4 line-clamp-2 text-sm text-zinc-400">{project.desc}</p>
-    <div className="mt-auto flex flex-wrap gap-1.5">
-      {project.tech.map((t) => (
-        <span
-          key={t}
-          className="rounded-md border border-cyan-400/20 bg-cyan-400/[0.05] px-2 py-0.5 font-mono text-[11px] text-cyan-200"
-        >
-          {t}
-        </span>
-      ))}
-    </div>
-  </motion.a>
-);
-
 const Projects: React.FC = () => {
   return (
-    <section id="projects" className="section relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid-faint bg-[size:46px_46px] [mask-image:radial-gradient(ellipse_50%_40%_at_50%_0%,#000_60%,transparent_100%)] opacity-50" />
-
+    <section id="projects" className="section section-divider relative">
       <div className="container-width">
         <SectionHeading
-          eyebrow="Hall of Armor // Deployed Systems"
-          title={<>Mark-Series <span className="text-gradient">Suits &amp; Builds</span></>}
-          description="Production-grade distributed architectures, neural algorithms, and Stark-level engineering prototypes."
+          index="03"
+          eyebrow="Selected Work"
+          title={
+            <>
+              Featured <span className="serif-italic font-normal text-[1.08em]">case studies.</span>
+            </>
+          }
+          description="Production architectures, scientific simulations, and full-stack platforms designed from the ground up."
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Editorial Full-Width Case-Study Cards */}
+        <div className="space-y-6">
           {FLAGSHIP_PROJECTS.map((project, index) => (
-            <FlagshipCard key={project.id} project={project} index={index} />
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: index * 0.06 }}
+              className="group glass glass-hover rounded-3xl p-7 sm:p-9"
+            >
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+                {/* Left Column: Index, Category, Title, Links */}
+                <div className="lg:col-span-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-serif text-2xl font-semibold text-accent">
+                      {project.num}
+                    </span>
+                    <span className="h-px w-6 bg-white/15" />
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+                      {project.category}
+                    </span>
+                    {project.highlight && (
+                      <span className="rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] text-accent-light">
+                        {project.highlight}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-4 text-2xl font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-accent-light">
+                    {project.title}
+                  </h3>
+
+                  <div className="mt-2 font-mono text-xs text-zinc-500">
+                    {project.architecture}
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-5">
+                    <a
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-200 transition-colors hover:text-accent-light"
+                    >
+                      <Github size={15} />
+                      Source Code
+                    </a>
+                    {project.links.live !== '#' && (
+                      <a
+                        href={project.links.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-accent-light transition-colors hover:text-white"
+                      >
+                        Live Preview
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Column: Narrative & Tech Stack */}
+                <div className="lg:col-span-7 lg:border-l lg:border-white/[0.07] lg:pl-9">
+                  <p className="text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    {project.description}
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span key={t} className="chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.article>
           ))}
         </div>
 
-        <div className="my-12 flex items-center gap-4">
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-400/35 to-amber-400/35" />
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-amber-400">
-            // Mark I–VI Prototype Vault
-          </span>
-          <div className="h-px flex-1 bg-gradient-to-r from-amber-400/35 via-cyan-400/35 to-transparent" />
-        </div>
+        {/* Sleek Tabular Engineering Archive */}
+        <div className="mt-20">
+          <div className="mb-6 flex items-center justify-between">
+            <h3 className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">
+              Additional Engineering Archive
+            </h3>
+            <a
+              href="https://github.com/rusirasandul"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent-light hover:underline"
+            >
+              View full GitHub profile <ArrowUpRight size={13} />
+            </a>
+          </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ARCHIVE_PROJECTS.map((project, index) => (
-            <ArchiveCard key={project.id} project={project} index={index} />
-          ))}
+          <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+            {ARCHIVE_PROJECTS.map((item) => (
+              <a
+                key={item.id}
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid grid-cols-1 items-center gap-3 py-4 transition-colors hover:bg-white/[0.02] sm:px-3 md:grid-cols-12 md:gap-6"
+              >
+                <span className="font-mono text-xs text-zinc-500 md:col-span-1">
+                  {item.year}
+                </span>
+                <span className="font-medium text-zinc-200 transition-colors group-hover:text-accent-light md:col-span-4">
+                  {item.title}
+                </span>
+                <span className="text-sm text-zinc-500 md:col-span-4 line-clamp-1">
+                  {item.desc}
+                </span>
+                <div className="flex items-center justify-between gap-2 md:col-span-3 md:justify-end">
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tech.slice(0, 3).map((t) => (
+                      <span
+                        key={t}
+                        className="rounded bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-zinc-400"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <ArrowUpRight
+                    size={15}
+                    className="shrink-0 text-zinc-600 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-light"
+                  />
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

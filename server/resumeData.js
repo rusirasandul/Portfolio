@@ -27,15 +27,14 @@ EDUCATION:
    Strong foundation in Mathematics and Computer Science.
 
 PROFESSIONAL EXPERIENCE:
-1. BreachWall - Software Engineer Intern
-   - Worked on cybersecurity solutions and penetration testing tools
-   - Developed secure authentication systems and vulnerability assessment features
-   - Technologies: React, Node.js, Python, Security Protocols
+1. Elegant Capitals - Associate Software Engineer (Jul 2025 - Present)
+   - Designing and building modern full-stack web applications and corporate platforms
+   - Implementing scalable frontend architectures, CMS solutions, and performance optimization
+   - Technologies: React, TypeScript, Tailwind CSS, Firebase
 
-2. Elegant Capitals - Software Engineer
-   - Built responsive corporate websites with modern design principles
-   - Implemented CMS solutions and SEO optimization
-   - Technologies: React, Tailwind CSS, Firebase
+2. BreachWall - Software Engineer (Past Role, 2025)
+   - Worked on SaaS architecture, cybersecurity solutions, and secure authentication features
+   - Technologies: React, Node.js, Python, Security Protocols
 
 3. Procons - Freelance Software Developer
    - Delivered custom web applications for diverse clients

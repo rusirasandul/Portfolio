@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Download } from 'lucide-react';
-import { IronManHelmetIcon } from './StarkHud';
+import { Menu, X, ArrowUpRight, Coffee } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const NAV_LINKS = [
-  { id: 'about', label: 'About' },
-  { id: 'education', label: 'Education' },
+  { id: 'about', label: 'Profile' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Feed' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Selected Work' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Expertise' },
+  { id: 'achievements', label: 'Insights' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -22,7 +22,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 30);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -50,71 +50,79 @@ const Navbar = () => {
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
+      transition={{ duration: 0.55, ease: 'easeOut' }}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'border-b border-white/[0.08] bg-ink-950/85 backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent'
+      }`}
     >
-      <nav
-        className={`flex w-full max-w-5xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-300 ${
-          isScrolled
-            ? 'glass shadow-card'
-            : 'border border-cyan-400/15 bg-ink-900/55 backdrop-blur-md'
-        }`}
-      >
+      <nav className="container-width flex h-20 items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
+        {/* Monogram & Name */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="group flex items-center gap-2.5"
+          className="group flex items-center gap-3 text-left"
         >
-          <span className="grid h-10 w-10 place-items-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-red-600 via-red-800 to-ink-900 shadow-glow-sm">
-            <IronManHelmetIcon size={24} />
+          <span className="grid h-10 w-10 place-items-center rounded-full border border-accent/40 bg-ink-900 font-serif text-lg font-semibold text-zinc-100 transition-colors group-hover:border-accent">
+            RS
           </span>
-          <div className="hidden text-left sm:block">
-            <div className="font-display text-xs font-bold uppercase tracking-[0.18em] text-zinc-100">
+          <div>
+            <div className="text-sm font-semibold tracking-tight text-zinc-100">
               Rusira Sandul
             </div>
-            <div className="font-mono text-[10px] tracking-widest text-cyan-400">
-              STARK.OS // MK-85
+            <div className="text-[11px] text-zinc-500">
+              Software Engineer
             </div>
           </div>
         </button>
 
+        {/* Desktop Links */}
         <div className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map(({ id, label }) => (
             <button
               key={id}
               onClick={() => scrollToSection(id)}
-              className={`relative rounded-full px-3.5 py-1.5 font-display text-xs uppercase tracking-wider font-semibold transition-colors ${
+              className={`relative px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 activeSection === id
-                  ? 'text-amber-300'
-                  : 'text-zinc-400 hover:text-cyan-300'
+                  ? 'text-zinc-100'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
+              <span>{label}</span>
               {activeSection === id && (
                 <motion.span
-                  layoutId="nav-active"
-                  className="absolute inset-0 rounded-full border border-cyan-400/45 bg-gradient-to-r from-red-600/25 via-amber-500/15 to-cyan-400/20 shadow-glow-sm"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                  layoutId="nav-underline"
+                  className="absolute inset-x-3.5 bottom-1 h-[1.5px] bg-accent"
+                  transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
                 />
               )}
-              <span className="relative z-10">{label}</span>
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Right Actions */}
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/coffeewithme"
+            className="hidden items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.02] px-4 py-2 text-xs font-medium text-zinc-300 transition-all hover:border-accent/50 hover:text-accent-light md:inline-flex"
+          >
+            <Coffee size={13} className="text-accent" />
+            Meet for Coffee
+          </Link>
           <a
             href={CV_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary !px-4 !py-2 !text-[11px] hidden sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-zinc-100 px-4 py-2 text-xs font-semibold text-ink-950 transition-all hover:bg-accent-light sm:inline-flex"
           >
-            <Download size={14} />
-            Dossier
+            Résumé
+            <ArrowUpRight size={14} />
           </a>
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-xl border border-cyan-400/30 bg-cyan-400/[0.06] text-cyan-300 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-200 lg:hidden"
             aria-label="Toggle navigation menu"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -122,40 +130,49 @@ const Navbar = () => {
         </div>
       </nav>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="absolute left-4 right-4 top-20 z-50 lg:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-b border-white/[0.08] bg-ink-950/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="glass rounded-2xl p-3 shadow-card">
-              <div className="grid grid-cols-2 gap-2">
-                {NAV_LINKS.map(({ id, label }) => (
-                  <button
-                    key={id}
-                    onClick={() => scrollToSection(id)}
-                    className={`rounded-xl px-4 py-3 text-left font-display text-xs uppercase tracking-wider font-semibold transition-colors ${
-                      activeSection === id
-                        ? 'border border-amber-400/40 bg-red-600/20 text-amber-300'
-                        : 'text-zinc-300 hover:bg-cyan-400/10 hover:text-cyan-300'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+            <div className="container-width space-y-1 px-6 py-5">
+              {NAV_LINKS.map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors ${
+                    activeSection === id
+                      ? 'bg-accent/10 text-accent-light'
+                      : 'text-zinc-300 hover:bg-white/[0.04]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+              <div className="mt-4 grid grid-cols-2 gap-3 pt-3 border-t border-white/[0.08]">
+                <Link
+                  to="/coffeewithme"
+                  onClick={() => setMenuOpen(false)}
+                  className="btn-ghost !py-2.5 !px-4 !text-xs"
+                >
+                  <Coffee size={14} className="text-accent" />
+                  Meet for Coffee
+                </Link>
+                <a
+                  href={CV_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary !py-2.5 !px-4 !text-xs"
+                >
+                  Résumé
+                  <ArrowUpRight size={14} />
+                </a>
               </div>
-              <a
-                href={CV_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-2 flex w-full justify-center !py-3"
-              >
-                <Download size={15} />
-                Download Dossier (CV)
-              </a>
             </div>
           </motion.div>
         )}

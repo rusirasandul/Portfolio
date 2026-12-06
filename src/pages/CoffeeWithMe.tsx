@@ -1,15 +1,14 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Coffee, MapPin, Cpu } from 'lucide-react';
+import { ArrowLeft, Coffee, MapPin } from 'lucide-react';
 import CoffeeBooking from '../components/coffee/CoffeeBooking';
 import { COFFEE_AREAS } from '../data/coffeeSpots';
-import { StarkHudBackdrop, IronManHelmetIcon } from '../components/StarkHud';
 
 const CoffeeWithMe = () => {
   useEffect(() => {
     const prev = document.title;
-    document.title = 'STARK CAFÉ PROTOCOL // Coffee with Rusira ☕';
+    document.title = 'Meet Over Coffee — Rusira Sandul';
     window.scrollTo(0, 0);
     return () => {
       document.title = prev;
@@ -20,44 +19,49 @@ const CoffeeWithMe = () => {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      <StarkHudBackdrop />
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-40 left-1/3 h-[38rem] w-[38rem] rounded-full bg-accent/[0.06] blur-[150px]" />
+        <div className="absolute bottom-0 right-0 h-[30rem] w-[30rem] rounded-full bg-white/[0.02] blur-[150px]" />
+      </div>
 
-      <header className="container-width flex items-center justify-between py-6 px-5 sm:px-8">
+      <header className="container-width flex items-center justify-between px-6 py-6 sm:px-10 lg:px-12">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-ink-900/80 px-4 py-2 font-mono text-xs uppercase tracking-wider text-cyan-300 transition hover:border-amber-400 hover:text-amber-300"
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2 text-xs font-medium text-zinc-300 transition hover:border-accent/50 hover:text-accent-light"
         >
-          <ArrowLeft size={15} /> RETURN TO STARK.OS
+          <ArrowLeft size={14} /> Return to Portfolio
         </Link>
-        <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-red-600/20 px-3.5 py-1.5 font-mono text-xs text-amber-300">
-          <IronManHelmetIcon size={18} /> MK-LXXXV RENDEZVOUS
+        <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+          rusirasandul.online/coffeewithme
         </span>
       </header>
 
-      <main className="container-width pb-24 px-5 sm:px-8">
+      <main className="container-width px-6 pb-24 sm:px-10 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-10 max-w-2xl text-center"
+          transition={{ duration: 0.55 }}
+          className="mx-auto mb-12 max-w-2xl text-center"
         >
-          <span className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl border-2 border-amber-400/80 bg-gradient-to-br from-red-600 via-red-700 to-amber-500 text-white shadow-glow">
-            <Coffee size={30} />
+          <span className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent-light">
+            <Coffee size={24} />
           </span>
-          <div className="mb-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">
-            <Cpu size={13} className="text-amber-400" />
-            // STARK CAFÉ BRIEFING PROTOCOL
+          <div className="eyebrow justify-center">
+            <span className="h-px w-6 bg-accent/60" />
+            <span>In-Person Conversation</span>
+            <span className="h-px w-6 bg-accent/60" />
           </div>
-          <h1 className="font-display text-3xl font-extrabold uppercase tracking-wider text-white sm:text-5xl">
-            DEPLOY FOR <span className="text-gradient">COFFEE</span>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-100 sm:text-5xl">
+            Let&apos;s meet over{' '}
+            <span className="serif-italic font-normal text-[1.08em]">coffee.</span>
           </h1>
-          <p className="mt-4 text-base text-zinc-300 sm:text-lg">
-            Want to talk AI, software architecture, collaborations, or new missions? Lock in one of{' '}
-            <span className="font-semibold text-amber-300">{spotCount} verified rendezvous coordinates</span>,
-            select an active time window, and J.A.R.V.I.S. will route it straight to my HUD.
+          <p className="mt-4 text-base leading-relaxed text-zinc-400">
+            Interested in discussing engineering roles, collaborations, or architecture over a
+            cup of coffee? Choose from {spotCount} curated venues across Colombo and the South
+            Coast, and reserve a time slot that suits your schedule.
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-cyan-300/80">
-            <MapPin size={12} className="text-red-500" /> SECTORS: COLOMBO · DEHIWALA · MATARA · MIRISSA · WELIGAMA
+          <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+            <MapPin size={12} className="text-accent" /> Colombo · Dehiwala · Matara · Mirissa · Weligama
           </p>
         </motion.div>
 
