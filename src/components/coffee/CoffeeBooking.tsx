@@ -10,13 +10,13 @@ import {
   ChevronRight,
   Check,
   ExternalLink,
-  Send,
   Loader2,
   CalendarPlus,
   Link2,
   Mail,
   MessageCircle,
   Sparkles,
+  Plus,
 } from 'lucide-react';
 import {
   AVAILABILITY,
@@ -38,6 +38,7 @@ import {
   type BusyMap,
 } from '../../lib/coffeeSchedule';
 
+const CUSTOM_AREA_ID = 'custom';
 const DURATIONS = [30, 60, 90];
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = [
@@ -66,8 +67,9 @@ interface CoffeeBookingProps {
 
 const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }: CoffeeBookingProps) => {
   const isDate = variant === 'date';
-  const [areaId, setAreaId] = useState(COFFEE_AREAS[0].id);
+  const [areaId, setAreaId] = useState<string>(COFFEE_AREAS[0].id);
   const [spot, setSpot] = useState<CoffeeSpot | null>(null);
+  const [customVenue, setCustomVenue] = useState({ name: '', address: '', mapUrl: '' });
   const [duration, setDuration] = useState(isDate ? 90 : 60);
   const [dateKey, setDateKey] = useState<string | null>(null);
   const [pickedTime, setPickedTime] = useState<number | null>(null);
@@ -79,55 +81,71 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
   const [cancelUrl, setCancelUrl] = useState('');
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
 
-  const area = COFFEE_AREAS.find((a) => a.id === areaId)!;
+  const isCustomArea = areaId === CUSTOM_AREA_ID;
+  const area = COFFEE_AREAS.find((a) => a.id === areaId) ?? COFFEE_AREAS[0];
+
+  // Build a virtual CoffeeSpot when the visitor enters their own preferred location
+  const customSpot: CoffeeSpot | null = useMemo(() => {
+    const venueName = customVenue.name.trim();
+    const venueAddr = customVenue.address.trim();
+    if (!venueName) return null;
+    return {
+      id: 'user-preferred-location',
+      name: venueName,
+      address: venueAddr || 'Preferred Location',
+      vibe: 'Visitor preferred venue',
+      query: venueAddr ? `${venueName}, ${venueAddr}` : `${venueName}, Sri Lanka`,
+    };
+  }, [customVenue.name, customVenue.address]);
+
+  const activeSpot: CoffeeSpot | null = isCustomArea ? customSpot : spot;
 
   // Theme tokens for coffee vs romantic date mode
   const theme = isDate
     ? {
-      badgeBg: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 shadow-[0_0_22px_-4px_rgba(244,63,94,0.75)]',
-      iconColor: 'text-rose-400',
-      chip: '!border-rose-400/35 !bg-rose-500/10 !text-rose-200',
-      pillActive: 'border-rose-400/60 bg-rose-500/20 text-rose-100 shadow-[0_0_20px_-6px_rgba(244,63,94,0.5)]',
-      cardActive: 'border-rose-400/70 bg-rose-500/[0.10] shadow-[0_0_32px_-10px_rgba(244,63,94,0.65)]',
-      checkBadge: 'bg-rose-500',
-      mapBorder: 'border-rose-400/35',
-      mapBarBg: 'bg-rose-500/[0.08]',
-      accentText: 'text-rose-300',
-      accentLink: 'text-rose-300 hover:text-rose-200',
-      dayActive: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 font-semibold text-white shadow-[0_0_22px_-5px_rgba(244,63,94,0.85)]',
-      dayHover: 'text-zinc-200 hover:bg-rose-500/15',
-      weekdayDot: 'bg-rose-400',
-      weekendDot: 'bg-pink-300',
-      slotActive: 'border-rose-400 bg-rose-500/25 font-semibold text-rose-100 shadow-[0_0_18px_-6px_rgba(244,63,94,0.6)]',
-      slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-rose-400/40',
-      summaryBox: 'border-rose-400/25 bg-rose-500/[0.07]',
-      submitBtn: 'bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-600 hover:shadow-[0_0_34px_-6px_rgba(244,63,94,0.85)]',
-      calBtnHover: 'hover:border-rose-400/40',
-      cardShell: 'glass rounded-3xl border border-rose-500/15',
-
-    }
+        badgeBg: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 shadow-[0_0_22px_-4px_rgba(244,63,94,0.75)]',
+        iconColor: 'text-rose-400',
+        chip: '!border-rose-400/35 !bg-rose-500/10 !text-rose-200',
+        pillActive: 'border-rose-400/60 bg-rose-500/20 text-rose-100 shadow-[0_0_20px_-6px_rgba(244,63,94,0.5)]',
+        cardActive: 'border-rose-400/70 bg-rose-500/[0.10] shadow-[0_0_32px_-10px_rgba(244,63,94,0.65)]',
+        checkBadge: 'bg-rose-500',
+        mapBorder: 'border-rose-400/35',
+        mapBarBg: 'bg-rose-500/[0.08]',
+        accentText: 'text-rose-300',
+        accentLink: 'text-rose-300 hover:text-rose-200',
+        dayActive: 'bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 font-semibold text-white shadow-[0_0_22px_-5px_rgba(244,63,94,0.85)]',
+        dayHover: 'text-zinc-200 hover:bg-rose-500/15',
+        weekdayDot: 'bg-rose-400',
+        weekendDot: 'bg-pink-300',
+        slotActive: 'border-rose-400 bg-rose-500/25 font-semibold text-rose-100 shadow-[0_0_18px_-6px_rgba(244,63,94,0.6)]',
+        slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-rose-400/40',
+        summaryBox: 'border-rose-400/25 bg-rose-500/[0.07]',
+        submitBtn: 'bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-600 text-white hover:shadow-[0_0_34px_-6px_rgba(244,63,94,0.85)]',
+        calBtnHover: 'hover:border-rose-400/40',
+        cardShell: 'glass rounded-3xl border border-rose-500/15',
+      }
     : {
-      badgeBg: 'border border-accent/50 bg-accent/15 !text-accent-light',
-      iconColor: 'text-accent',
-      chip: '!border-white/10 !bg-white/[0.03] !text-zinc-300',
-      pillActive: 'border-accent/60 bg-accent/15 text-accent-light',
-      cardActive: 'border-accent/65 bg-accent/[0.08] shadow-glow-sm',
-      checkBadge: 'bg-accent !text-ink-950',
-      mapBorder: 'border-accent/35',
-      mapBarBg: 'bg-accent/[0.06]',
-      accentText: 'text-accent-light',
-      accentLink: 'text-accent-light hover:text-white',
-      dayActive: 'bg-gradient-to-br from-accent-light to-accent font-semibold !text-ink-950 shadow-glow-sm',
-      dayHover: 'text-zinc-200 hover:bg-accent/15 hover:text-accent-light',
-      weekdayDot: 'bg-accent',
-      weekendDot: 'bg-emerald-400',
-      slotActive: 'border-accent bg-accent/20 font-semibold text-accent-light',
-      slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-accent/45 hover:text-accent-light',
-      summaryBox: 'border-accent/25 bg-accent/[0.05]',
-      submitBtn: 'bg-gradient-to-r from-accent-light to-accent !text-ink-950 hover:shadow-glow',
-      calBtnHover: 'hover:border-accent/45 hover:text-accent-light',
-      cardShell: 'glass rounded-3xl',
-    };
+        badgeBg: 'border border-accent/50 bg-accent/15 !text-accent-light',
+        iconColor: 'text-accent',
+        chip: '!border-white/10 !bg-white/[0.03] !text-zinc-300',
+        pillActive: 'border-accent/60 bg-accent/15 text-accent-light',
+        cardActive: 'border-accent/65 bg-accent/[0.08] shadow-glow-sm',
+        checkBadge: 'bg-accent !text-ink-950',
+        mapBorder: 'border-accent/35',
+        mapBarBg: 'bg-accent/[0.06]',
+        accentText: 'text-accent-light',
+        accentLink: 'text-accent-light hover:text-white',
+        dayActive: 'bg-gradient-to-br from-accent-light to-accent font-semibold !text-ink-950 shadow-glow-sm',
+        dayHover: 'text-zinc-200 hover:bg-accent/15 hover:text-accent-light',
+        weekdayDot: 'bg-accent',
+        weekendDot: 'bg-emerald-400',
+        slotActive: 'border-accent bg-accent/20 font-semibold text-accent-light',
+        slotHover: 'border-white/10 bg-white/[0.02] text-zinc-300 hover:border-accent/45 hover:text-accent-light',
+        summaryBox: 'border-accent/25 bg-accent/[0.05]',
+        submitBtn: 'bg-gradient-to-r from-accent-light to-accent !text-ink-950 hover:shadow-glow',
+        calBtnHover: 'hover:border-accent/45 hover:text-accent-light',
+        cardShell: 'glass rounded-3xl',
+      };
 
   // ---- Existing bookings (shared between /coffeewithme and /datewithme) ----
   const loadBusy = useCallback(async (): Promise<BusyMap | null> => {
@@ -148,7 +166,6 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
   }, []);
 
   useEffect(() => {
-    // Initial load + refresh every minute while the form is open
     void loadBusy();
     const id = setInterval(loadBusy, 60000);
     return () => clearInterval(id);
@@ -185,15 +202,24 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
 
   const selectedDay = dateKey ? parseKey(dateKey) : null;
   const slots = selectedDay ? slotsFor(selectedDay, duration, busy[selectedDay.key]) : [];
-  // If the picked time became unavailable (e.g. someone else booked it), treat it as unselected
   const time = pickedTime !== null && slots.includes(pickedTime) ? pickedTime : null;
   const setTime = setPickedTime;
 
   const changeDuration = (d: number) => setDuration(d);
 
   // ---- Submission ----
-  const ready = Boolean(spot && selectedDay && time !== null);
-  const locationText = spot ? `${spot.name}, ${spot.address}` : '';
+  const ready = Boolean(activeSpot && selectedDay && time !== null);
+  const locationText = activeSpot
+    ? activeSpot.address && activeSpot.address !== 'Preferred Location'
+      ? `${activeSpot.name}, ${activeSpot.address}`
+      : activeSpot.name
+    : '';
+  const resolvedMapUrl = activeSpot
+    ? customVenue.mapUrl.trim() && isCustomArea
+      ? customVenue.mapUrl.trim()
+      : mapLinkUrl(activeSpot.query)
+    : '';
+
   const whenText =
     selectedDay && time !== null
       ? `${formatDayLong(selectedDay)} · ${formatTime(time)} – ${formatTime(time + duration)} (Sri Lanka time)`
@@ -204,41 +230,48 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
     : `Coffee with ${COFFEE_CONFIG.ownerName}${form.name ? ` & ${form.name}` : ''}`;
 
   const calendarLink =
-    ready && selectedDay && time !== null && spot
+    ready && selectedDay && time !== null && activeSpot
       ? googleCalendarUrl({
-        day: selectedDay,
-        start: time,
-        duration,
-        title: eventTitle,
-        details: [
-          form.topic && `${isDate ? 'Sweet note / vibe' : 'Topic'}: ${form.topic}`,
-          form.message,
-          `Map: ${mapLinkUrl(spot.query)}`,
-          isDate ? 'Booked via secret /datewithme invite 💖' : `Booked via ${COFFEE_CONFIG.pageUrl}`,
-        ]
-          .filter(Boolean)
-          .join('\n\n'),
-        location: locationText,
-      })
+          day: selectedDay,
+          start: time,
+          duration,
+          title: eventTitle,
+          details: [
+            form.topic && `${isDate ? 'Sweet note / vibe' : 'Topic'}: ${form.topic}`,
+            form.message,
+            resolvedMapUrl && `Map: ${resolvedMapUrl}`,
+            isDate ? 'Booked via secret /datewithme invite 💖' : `Booked via ${COFFEE_CONFIG.pageUrl}`,
+          ]
+            .filter(Boolean)
+            .join('\n\n'),
+          location: locationText,
+        })
       : '';
 
   const mailtoLink = `mailto:${COFFEE_CONFIG.ownerEmail}?subject=${encodeURIComponent(
     isDate ? `💖 Our date – ${form.name}` : `Coffee meeting request – ${form.name}`
   )}&body=${encodeURIComponent(
-    `Hi Rusira,\n\n${isDate ? "I'd love to go on this date with you! 💖" : "I'd love to meet for coffee."
-    }\n\nWhen: ${whenText}\nWhere: ${locationText}\n${isDate ? 'Vibe / cravings' : 'Topic'}: ${form.topic}\n\n${form.message}\n\n${form.name}\n${form.email}\n${form.phone}`
+    `Hi Rusira,\n\n${
+      isDate ? "I'd love to go on this date with you! 💖" : "I'd love to meet for coffee."
+    }\n\nWhen: ${whenText}\nWhere: ${locationText}${isCustomArea ? ' (Preferred Location)' : ''}\nMap: ${resolvedMapUrl}\n${
+      isDate ? 'Vibe / cravings' : 'Topic'
+    }: ${form.topic}\n\n${form.message}\n\n${form.name}\n${form.email}\n${form.phone}`
   )}`;
 
   const whatsappText = [
-    isDate ? `Hi Rusira! 💖 It's a date!` : `Hi Rusira! ☕ I'd love to meet for coffee.`,
+    isDate
+      ? `Hi Rusira! 💖 It's a date — writing to confirm!`
+      : `Hi Rusira! ☕ I just booked a coffee slot on your site and wanted to confirm with you:`,
     ``,
-    `👤 *Name:* ${form.name}`,
-    `📅 *When:* ${whenText}`,
-    `📍 *Where:* ${locationText}`,
-    spot ? `🗺️ *Map:* ${mapLinkUrl(spot.query)}` : '',
-    `✨ *${isDate ? 'Cravings / Vibe' : 'Topic'}:* ${form.topic}`,
+    `👤 *Name:* ${form.name || '—'}`,
+    whenText ? `📅 *When:* ${whenText}` : '',
+    locationText
+      ? `📍 *Location:* ${locationText}${isCustomArea ? ' _(My Preferred Location)_' : ''}`
+      : '',
+    resolvedMapUrl ? `🗺️ *Map:* ${resolvedMapUrl}` : '',
+    form.topic ? `✨ *${isDate ? 'Cravings / Vibe' : 'Topic'}:* ${form.topic}` : '',
     form.message ? `💬 *Note:* ${form.message}` : '',
-    `📧 *Email:* ${form.email}`,
+    form.email ? `📧 *Email:* ${form.email}` : '',
     form.phone ? `📱 *Phone:* ${form.phone}` : '',
   ]
     .filter(Boolean)
@@ -246,13 +279,23 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
 
   const whatsappLink = `https://wa.me/${COFFEE_CONFIG.ownerWhatsApp}?text=${encodeURIComponent(whatsappText)}`;
 
+  const directWhatsAppLink = `https://wa.me/${COFFEE_CONFIG.ownerWhatsApp}?text=${encodeURIComponent(
+    isDate
+      ? 'Hi Rusira! 💖 Writing about our date invitation!'
+      : "Hi Rusira! ☕ I'd like to coordinate a coffee meeting with you."
+  )}`;
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ready || !selectedDay || time === null || !spot) {
-      setError(`Please pick a ${isDate ? 'date spot' : 'coffee spot'}, a date and a time first.`);
+    if (!ready || !selectedDay || time === null || !activeSpot) {
+      setError(
+        isCustomArea && !customSpot
+          ? 'Please enter your preferred venue / location name, plus a date and time.'
+          : `Please pick a ${isDate ? 'date spot' : 'location'}, a date and a time first.`
+      );
       return;
     }
     setError('');
@@ -274,8 +317,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
           phone: form.phone,
           topic: isDate ? `[DATE 💖] ${form.topic}` : form.topic,
           message: form.message,
-          spotId: spot.id,
-          location: locationText,
+          spotId: activeSpot.id,
+          location: isCustomArea ? `[Preferred] ${locationText}` : locationText,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -290,17 +333,16 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
         cancel = data.cancelUrl || '';
       }
     } catch {
-      // Booking API unreachable — fall through and still send the request by email.
+      // Booking API unreachable — fall through and still confirm via WhatsApp + email.
     }
 
-    // Snapshot details now: once busy slots refresh, the booked time disappears from the picker.
     setConfirmed({ when: whenText, where: locationText, calendarLink, mailto: mailtoLink, whatsappLink });
     setCancelUrl(cancel);
 
-    // 2) Open WhatsApp automatically so Rusira (+94705170403) gets an instant WhatsApp message
+    // 2) Open WhatsApp automatically so the visitor confirms directly with Rusira (+94 70 517 0403)
     window.open(whatsappLink, '_blank', 'noopener,noreferrer');
 
-    // 3) Also notify Rusira by email in the background.
+    // 3) Also send an email copy in the background.
     try {
       const res = await fetch(COFFEE_CONFIG.formEndpoint, {
         method: 'POST',
@@ -317,8 +359,8 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
           Phone: form.phone || '—',
           [isDate ? 'Cravings / Vibe' : 'Topic']: form.topic || '—',
           When: whenText,
-          Where: locationText,
-          Map: mapLinkUrl(spot.query),
+          Where: isCustomArea ? `${locationText} (Visitor's Preferred Location)` : locationText,
+          Map: resolvedMapUrl,
           Message: form.message || '—',
           'Slot reserved': reserved ? 'Yes – synced & blocked across Coffee + Date pages' : '⚠ No – booking API unavailable, check for clashes',
           'Add to calendar': calendarLink,
@@ -329,7 +371,6 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
       if (!res.ok || data.success === 'false' || data.success === false) throw new Error();
       setStatus('sent');
     } catch {
-      // Even if FormSubmit hasn't been activated yet, WhatsApp has opened & the confirmation screen has both buttons.
       setStatus('sent-no-email');
     }
     if (reserved) void loadBusy();
@@ -338,6 +379,7 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
   const reset = () => {
     setStatus('idle');
     setSpot(null);
+    setCustomVenue({ name: '', address: '', mapUrl: '' });
     setDateKey(null);
     setTime(null);
     setConfirmed(null);
@@ -355,15 +397,18 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
         className={`${theme.cardShell} mx-auto max-w-xl p-8 text-center`}
       >
         <span
-          className={`mx-auto grid h-16 w-16 place-items-center rounded-full ${isDate ? 'bg-rose-500/20 text-rose-400 shadow-[0_0_30px_-5px_rgba(244,63,94,0.7)]' : 'bg-emerald-500/15 text-emerald-400'
-            }`}
+          className={`mx-auto grid h-16 w-16 place-items-center rounded-full ${
+            isDate
+              ? 'bg-rose-500/20 text-rose-400 shadow-[0_0_30px_-5px_rgba(244,63,94,0.7)]'
+              : 'bg-emerald-500/15 text-emerald-400'
+          }`}
         >
           {isDate ? <Heart size={30} className="fill-rose-400/30" /> : <Check size={30} />}
         </span>
         <h3 className="mt-5 font-display text-2xl font-semibold text-white">
-          {isDate ? "It's a date! 💖" : cancelUrl ? 'Slot reserved!' : 'Request ready!'}
+          {isDate ? "It's a date! 💖" : 'Slot Reserved — Confirm on WhatsApp'}
         </h3>
-        <p className="mt-2 text-zinc-400">
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
           {isDate ? (
             <>
               Can&apos;t wait to see you, {form.name.split(' ')[0]}!{' '}
@@ -371,7 +416,9 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
             </>
           ) : (
             <>
-              Thanks {form.name.split(' ')[0]} — {cancelUrl ? 'this time is now held for you. ' : ''}tap send in WhatsApp or email to confirm.
+              Thank you, {form.name.split(' ')[0]}. {cancelUrl ? 'Your time slot is held — ' : ''}
+              please send the pre-filled WhatsApp message to{' '}
+              <span className="font-medium text-zinc-200">+94 70 517 0403</span> to finalize your confirmation.
             </>
           )}
         </p>
@@ -390,16 +437,17 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
             href={confirmedWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white shadow-[0_0_24px_-6px_rgba(16,185,129,0.7)] transition hover:bg-emerald-500"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(16,185,129,0.65)] transition hover:bg-emerald-500"
           >
-            <MessageCircle size={17} /> Send on WhatsApp
+            <MessageCircle size={17} /> Confirm via WhatsApp
           </a>
           <a
             href={confirmedCalendar}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white transition ${isDate ? theme.submitBtn : 'btn-primary'
-              }`}
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition ${
+              isDate ? theme.submitBtn : 'btn-primary'
+            }`}
           >
             <CalendarPlus size={17} /> Add to Google Calendar
           </a>
@@ -409,7 +457,7 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
             </a>
           )}
           <button onClick={reset} className="btn-ghost justify-center">
-            {isDate ? 'Pick another date' : 'Book another'}
+            {isDate ? 'Pick another date' : 'Schedule another'}
           </button>
         </div>
         {cancelUrl && (
@@ -438,20 +486,32 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Availability banner */}
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className={`chip ${theme.chip}`}>
-          <Clock size={13} /> {AVAILABILITY.weekday.label}
-        </span>
-        <span className={`chip ${theme.chip}`}>
-          <Clock size={13} /> {AVAILABILITY.weekend.label}
-        </span>
-        <span className="text-zinc-500">All times in Sri Lanka time (GMT+5:30)</span>
+      {/* Availability + Direct WhatsApp Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`chip ${theme.chip}`}>
+            <Clock size={13} /> {AVAILABILITY.weekday.label}
+          </span>
+          <span className={`chip ${theme.chip}`}>
+            <Clock size={13} /> {AVAILABILITY.weekend.label}
+          </span>
+          <span className="text-zinc-500">Sri Lanka time (GMT+5:30)</span>
+        </div>
+
+        <a
+          href={directWhatsAppLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 font-medium text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-500/15"
+        >
+          <MessageCircle size={13} />
+          WhatsApp: +94 70 517 0403
+        </a>
       </div>
 
-      {/* 1. Place */}
+      {/* 1. Place (Curated Cafes OR Visitor's Preferred Location) */}
       <section className={`${theme.cardShell} ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
-        {sectionTitle(1, isDate ? 'Pick our date spot' : 'Pick a coffee spot', isDate ? Heart : Coffee)}
+        {sectionTitle(1, isDate ? 'Pick our date spot (or suggest yours)' : 'Select a café or enter your preferred location', isDate ? Heart : Coffee)}
 
         <div className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1">
           {COFFEE_AREAS.map((a) => (
@@ -459,57 +519,144 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
               key={a.id}
               type="button"
               onClick={() => setAreaId(a.id)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-all ${a.id === areaId
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-all ${
+                a.id === areaId
                   ? theme.pillActive
                   : 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-zinc-200'
-                }`}
+              }`}
             >
               {a.name}
               <span className="ml-1.5 text-[11px] text-zinc-500">{a.spots.length}</span>
             </button>
           ))}
+
+          {/* Visitor Preferred Location Tab */}
+          <button
+            type="button"
+            onClick={() => setAreaId(CUSTOM_AREA_ID)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
+              isCustomArea
+                ? theme.pillActive
+                : 'border-dashed border-white/20 bg-white/[0.02] text-zinc-300 hover:border-accent/50 hover:text-accent-light'
+            }`}
+          >
+            <Plus size={14} />
+            Your Preferred Location
+          </button>
         </div>
 
-        <div className={`grid gap-4 ${compact ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
-          {area.spots.map((s) => {
-            const active = spot?.id === s.id;
-            return (
+        {isCustomArea ? (
+          /* ---- Custom Preferred Location Input + Live Map ---- */
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+            <div className="mb-4">
+              <div className="text-sm font-semibold text-zinc-100">
+                Suggest Your Preferred Meeting Spot
+              </div>
+              <p className="mt-1 text-xs text-zinc-400">
+                Have a favourite café, coworking lounge, or convenient spot in mind? Enter the venue details below.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="custom-venue-name" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  Café / Venue Name *
+                </label>
+                <input
+                  id="custom-venue-name"
+                  type="text"
+                  value={customVenue.name}
+                  onChange={(e) => setCustomVenue({ ...customVenue, name: e.target.value })}
+                  placeholder="e.g. Department of Coffee, Barista, Hotel Lounge…"
+                  className="glass-input"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="custom-venue-address" className="mb-1.5 block text-xs font-medium text-zinc-300">
+                  City / Street / Area *
+                </label>
+                <input
+                  id="custom-venue-address"
+                  type="text"
+                  value={customVenue.address}
+                  onChange={(e) => setCustomVenue({ ...customVenue, address: e.target.value })}
+                  placeholder="e.g. Colombo 07, Nugegoda, Galle Fort…"
+                  className="glass-input"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <label htmlFor="custom-venue-map" className="mb-1.5 block text-xs font-medium text-zinc-400">
+                Google Maps Link (optional)
+              </label>
+              <input
+                id="custom-venue-map"
+                type="url"
+                value={customVenue.mapUrl}
+                onChange={(e) => setCustomVenue({ ...customVenue, mapUrl: e.target.value })}
+                placeholder="https://maps.app.goo.gl/..."
+                className="glass-input"
+              />
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className={`grid gap-4 ${compact ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
+              {area.spots.map((s) => {
+                const active = spot?.id === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSpot(s)}
+                    className={`group overflow-hidden rounded-2xl border text-left transition-all ${
+                      active ? theme.cardActive : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
+                    }`}
+                  >
+                    <div className="relative h-32 overflow-hidden bg-ink-800">
+                      <iframe
+                        title={`Map of ${s.name}`}
+                        src={mapEmbedUrl(s.query, 15)}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        tabIndex={-1}
+                        className="pointer-events-none h-[calc(100%+60px)] w-full -translate-y-[30px] border-0 opacity-90 grayscale-[30%] transition group-hover:grayscale-0"
+                      />
+                      {active && (
+                        <span className={`absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-white shadow ${theme.checkBadge}`}>
+                          {isDate ? <Heart size={14} className="fill-white" /> : <Check size={15} />}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-3.5">
+                      <div className="font-medium text-white">{s.name}</div>
+                      <div className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500">
+                        <MapPin size={11} /> {s.address}
+                      </div>
+                      <div className="mt-1.5 text-xs text-zinc-400">{s.vibe}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-dashed border-white/10 bg-white/[0.015] px-4 py-3 text-xs text-zinc-400">
+              <span>Prefer a different café or neighbourhood not listed above?</span>
               <button
-                key={s.id}
                 type="button"
-                onClick={() => setSpot(s)}
-                className={`group overflow-hidden rounded-2xl border text-left transition-all ${active ? theme.cardActive : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
-                  }`}
+                onClick={() => setAreaId(CUSTOM_AREA_ID)}
+                className={`inline-flex items-center gap-1 font-medium ${theme.accentLink}`}
               >
-                <div className="relative h-32 overflow-hidden bg-ink-800">
-                  <iframe
-                    title={`Map of ${s.name}`}
-                    src={mapEmbedUrl(s.query, 15)}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    tabIndex={-1}
-                    className="pointer-events-none h-[calc(100%+60px)] w-full -translate-y-[30px] border-0 opacity-90 grayscale-[30%] transition group-hover:grayscale-0"
-                  />
-                  {active && (
-                    <span className={`absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-white shadow ${theme.checkBadge}`}>
-                      {isDate ? <Heart size={14} className="fill-white" /> : <Check size={15} />}
-                    </span>
-                  )}
-                </div>
-                <div className="p-3.5">
-                  <div className="font-medium text-white">{s.name}</div>
-                  <div className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500">
-                    <MapPin size={11} /> {s.address}
-                  </div>
-                  <div className="mt-1.5 text-xs text-zinc-400">{s.vibe}</div>
-                </div>
+                <Plus size={13} /> Enter preferred location
               </button>
-            );
-          })}
-        </div>
+            </div>
+          </>
+        )}
 
         <AnimatePresence>
-          {spot && (
+          {activeSpot && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -518,20 +665,23 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
             >
               <div className={`mt-5 overflow-hidden rounded-2xl border ${theme.mapBorder}`}>
                 <iframe
-                  key={spot.id}
-                  title={`Selected: ${spot.name}`}
-                  src={mapEmbedUrl(spot.query, 16)}
+                  key={activeSpot.query}
+                  title={`Selected: ${activeSpot.name}`}
+                  src={mapEmbedUrl(activeSpot.query, 15)}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-64 w-full border-0"
+                  className="h-60 w-full border-0"
                   allowFullScreen
                 />
                 <div className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm ${theme.mapBarBg}`}>
                   <span className="text-zinc-200">
-                    <span className={theme.accentText}>{isDate ? 'Our spot:' : 'Selected:'}</span> {spot.name}, {spot.address}
+                    <span className={theme.accentText}>
+                      {isCustomArea ? 'Your preferred location:' : isDate ? 'Our spot:' : 'Selected:'}
+                    </span>{' '}
+                    {locationText}
                   </span>
                   <a
-                    href={mapLinkUrl(spot.query)}
+                    href={resolvedMapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-1 ${theme.accentLink}`}
@@ -556,8 +706,9 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
               key={d}
               type="button"
               onClick={() => changeDuration(d)}
-              className={`rounded-lg border px-3 py-1.5 transition ${d === duration ? theme.pillActive : 'border-white/10 text-zinc-400 hover:text-zinc-200'
-                }`}
+              className={`rounded-lg border px-3 py-1.5 transition ${
+                d === duration ? theme.pillActive : 'border-white/10 text-zinc-400 hover:text-zinc-200'
+              }`}
             >
               {d} min
             </button>
@@ -610,14 +761,16 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
                       setDateKey(cell.key);
                       setTime(null);
                     }}
-                    className={`relative aspect-square rounded-xl text-sm transition ${active ? theme.dayActive : enabled ? theme.dayHover : 'cursor-not-allowed text-zinc-700'
-                      }`}
+                    className={`relative aspect-square rounded-xl text-sm transition ${
+                      active ? theme.dayActive : enabled ? theme.dayHover : 'cursor-not-allowed text-zinc-700'
+                    }`}
                   >
                     {cell.day}
                     {enabled && !active && (
                       <span
-                        className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full ${cell.isWeekend ? theme.weekendDot : theme.weekdayDot
-                          }`}
+                        className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full ${
+                          cell.isWeekend ? theme.weekendDot : theme.weekdayDot
+                        }`}
                       />
                     )}
                   </button>
@@ -646,8 +799,9 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
                       key={t}
                       type="button"
                       onClick={() => setTime(t)}
-                      className={`rounded-xl border px-2 py-2.5 text-sm transition ${t === time ? theme.slotActive : theme.slotHover
-                        }`}
+                      className={`rounded-xl border px-2 py-2.5 text-sm transition ${
+                        t === time ? theme.slotActive : theme.slotHover
+                      }`}
                     >
                       {formatTime(t)}
                     </button>
@@ -679,14 +833,27 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
         )}
       </section>
 
-      {/* 3. Details */}
+      {/* 3. Details & WhatsApp Confirmation */}
       <section className={`${theme.cardShell} ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
-        {sectionTitle(3, isDate ? 'A little note from you' : 'Your details', isDate ? Sparkles : Mail)}
+        {sectionTitle(
+          3,
+          isDate ? 'A little note from you' : 'Your details & WhatsApp confirmation',
+          isDate ? Sparkles : MessageCircle
+        )}
+
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] px-4 py-3 text-xs text-zinc-300">
+          <span className="flex items-center gap-2">
+            <MessageCircle size={15} className="shrink-0 text-emerald-400" />
+            <span>
+              Submitting reserves your slot and opens <span className="font-semibold text-emerald-300">WhatsApp (+94 70 517 0403)</span> so we can confirm the meeting directly.
+            </span>
+          </span>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input label="Your name" name="name" value={form.name} onChange={handleChange} required />
           <Input label="Email (for calendar invite)" name="email" type="email" value={form.email} onChange={handleChange} required />
-          <Input label="Phone / WhatsApp (optional)" name="phone" type="tel" value={form.phone} onChange={handleChange} />
+          <Input label="Your WhatsApp / Phone number" name="phone" type="tel" value={form.phone} onChange={handleChange} required={!isDate} />
           <Input
             label={isDate ? 'Favourite drink or sweet treat? ✨' : 'What would you like to chat about?'}
             name="topic"
@@ -697,7 +864,7 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
         </div>
         <div className="mt-4">
           <label htmlFor="coffee-message" className="mb-2 block text-sm font-medium text-zinc-300">
-            {isDate ? 'Leave me a sweet note (optional) 💌' : 'Anything else? (optional)'}
+            {isDate ? 'Leave me a sweet note (optional) 💌' : 'Additional notes (optional)'}
           </label>
           <textarea
             id="coffee-message"
@@ -705,7 +872,7 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
             value={form.message}
             onChange={handleChange}
             rows={3}
-            placeholder={isDate ? 'Tell me what you are in the mood for…' : 'A bit of context helps me prepare…'}
+            placeholder={isDate ? 'Tell me what you are in the mood for…' : 'Any context or directions that help…'}
             className="glass-input resize-none"
           />
         </div>
@@ -713,7 +880,13 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
         {ready && (
           <div className={`mt-5 space-y-1.5 rounded-2xl border p-4 text-sm text-zinc-300 ${theme.summaryBox}`}>
             <p className="flex gap-2"><CalendarDays size={15} className={`mt-0.5 shrink-0 ${theme.iconColor}`} />{whenText}</p>
-            <p className="flex gap-2"><MapPin size={15} className={`mt-0.5 shrink-0 ${theme.iconColor}`} />{locationText}</p>
+            <p className="flex gap-2">
+              <MapPin size={15} className={`mt-0.5 shrink-0 ${theme.iconColor}`} />
+              <span>
+                {locationText}
+                {isCustomArea && <span className="ml-2 text-xs text-zinc-400">(Preferred Location)</span>}
+              </span>
+            </p>
           </div>
         )}
 
@@ -727,29 +900,46 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <motion.button
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
+            whileHover={{ scale: 1.005 }}
+            whileTap={{ scale: 0.995 }}
             type="submit"
             disabled={status === 'sending'}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white transition disabled:opacity-70 ${theme.submitBtn}`}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition disabled:opacity-70 ${
+              isDate
+                ? theme.submitBtn
+                : 'bg-emerald-600 text-white shadow-[0_10px_28px_-8px_rgba(16,185,129,0.65)] hover:bg-emerald-500'
+            }`}
           >
             {status === 'sending' ? (
               <Loader2 size={17} className="animate-spin" />
             ) : isDate ? (
               <Heart size={17} className="fill-white/80" />
             ) : (
-              <Send size={17} />
+              <MessageCircle size={17} />
             )}
-            {status === 'sending' ? 'Sending…' : isDate ? "It's a date! Lock it in 💖" : 'Request coffee meeting'}
+            {status === 'sending'
+              ? 'Reserving slot…'
+              : isDate
+                ? "It's a date! Confirm via WhatsApp 💖"
+                : 'Reserve & Confirm via WhatsApp'}
           </motion.button>
-          {ready && (
+          {ready ? (
             <a
               href={calendarLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm font-medium text-zinc-200 transition ${theme.calBtnHover}`}
+              className={`flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm font-medium text-zinc-200 transition ${theme.calBtnHover}`}
             >
               <CalendarPlus size={17} /> Google Calendar invite
+            </a>
+          ) : (
+            <a
+              href={directWhatsAppLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm font-medium text-zinc-300 transition hover:border-emerald-500/45 hover:text-emerald-300"
+            >
+              <MessageCircle size={16} /> Message on WhatsApp
             </a>
           )}
         </div>
@@ -758,7 +948,7 @@ const CoffeeBooking = ({ compact = false, variant = 'coffee', invitedName = '' }
       {!isDate && (
         <p className="flex items-center justify-center gap-1.5 text-xs text-zinc-500">
           <Link2 size={12} /> Direct link:{' '}
-          <a href="/coffeewithme" className="text-amber-300/80 hover:text-amber-200">
+          <a href="/coffeewithme" className="text-accent-light hover:underline">
             rusirasandul.online/coffeewithme
           </a>
         </p>
